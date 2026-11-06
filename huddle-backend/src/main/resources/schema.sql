@@ -65,3 +65,55 @@ CREATE TABLE IF NOT EXISTS password_reset_tokens (
 );
 CREATE INDEX IF NOT EXISTS idx_prt_token_hash ON password_reset_tokens(token_hash);
 CREATE INDEX IF NOT EXISTS idx_prt_user_id ON password_reset_tokens(user_id);
+
+-- File Integration Tables (for development mode - Flyway disabled)
+-- project_files
+CREATE TABLE IF NOT EXISTS project_files (
+    id                VARCHAR(36)  PRIMARY KEY,
+    collaboration_id  VARCHAR(36)  NOT NULL REFERENCES collaborations(id) ON DELETE CASCADE,
+    parent_folder_id  VARCHAR(36)  REFERENCES project_files(id) ON DELETE CASCADE,
+    name              VARCHAR(255) NOT NULL,
+    file_type         VARCHAR(50),
+    size_bytes        BIGINT,
+    storage_path      VARCHAR(500),
+    is_folder         BOOLEAN      NOT NULL DEFAULT FALSE,
+    is_in_trash       BOOLEAN      NOT NULL DEFAULT FALSE,
+    trashed_at        TIMESTAMP(6) WITH TIME ZONE,
+    deleted_at        TIMESTAMP(6) WITH TIME ZONE,
+    uploaded_by       VARCHAR(36)  NOT NULL REFERENCES users(id),
+    created_at        TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    updated_at        TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    safety_state      VARCHAR(50)  NOT NULL DEFAULT 'PENDING_ASSESSMENT',
+    safety_assessed_at TIMESTAMP(6) WITH TIME ZONE,
+    safety_scan_result VARCHAR(500),
+    safety_reviewed_by VARCHAR(36) REFERENCES users(id),
+    safety_reviewed_at TIMESTAMP(6) WITH TIME ZONE,
+    safety_review_notes VARCHAR(1000),
+    incomplete_upload BOOLEAN      NOT NULL DEFAULT FALSE,
+    upload_started_at TIMESTAMP(6) WITH TIME ZONE,
+    CONSTRAINT uk_collab_parent_name UNIQUE (collaboration_id, parent_folder_id, name, is_in_trash)
+);
+CREATE INDEX IF NOT EXISTS idx_pf_collaboration_id ON project_files(collaboration_id);
+CREATE INDEX IF NOT EXISTS idx_pf_parent_folder_id ON project_files(parent_folder_id);
+CREATE INDEX IF NOT EXISTS idx_pf_uploaded_by ON project_files(uploaded_by);
+CREATE INDEX IF NOT EXISTS idx_pf_is_in_trash ON project_files(is_in_trash);
+CREATE INDEX IF NOT EXISTS idx_pf_collab_trash ON project_files(collaboration_id, is_in_trash);
+
+-- file_versions
+CREATE TABLE IF NOT EXISTS file_versions (
+    id               VARCHAR(36)  PRIMARY KEY,
+    project_file_id  VARCHAR(36)  NOT NULL REFERENCES project_files(id) ON DELETE CASCADE,
+    version_number   INTEGER      NOT NULL,
+    size_bytes       BIGINT       NOT NULL,
+    storage_path     VARCHAR(500) NOT NULL,
+    uploaded_by      VARCHAR(36)  NOT NULL REFERENCES users(id),
+    created_at       TIMESTAMP(6) WITH TIME ZONE NOT NULL,
+    safety_state      VARCHAR(50)  NOT NULL DEFAULT 'PENDING_ASSESSMENT',
+    safety_assessed_at TIMESTAMP(6) WITH TIME ZONE,
+    safety_scan_result VARCHAR(500),
+    safety_reviewed_by VARCHAR(36) REFERENCES users(id),
+    safety_reviewed_at TIMESTAMP(6) WITH TIME ZONE,
+    safety_review_notes VARCHAR(1000),
+    CONSTRAINT uk_file_version UNIQUE (project_file_id, version_number)
+);
+CREATE INDEX IF NOT EXISTS idx_fv_project_file_id ON file_versions(project_file_id);

@@ -31,6 +31,7 @@ import {
   RefreshCw,
   GitBranch,
   AlertTriangle,
+  Folder,
 } from "lucide-react";
 import { Client, IMessage } from "@stomp/stompjs";
 
@@ -590,6 +591,13 @@ export default function CollaborationWorkspacePage({
         </Link>
 
         <div className="flex items-center gap-3">
+          <Link
+            href={`/collaborations/${id}/files`}
+            className="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 transition-colors flex items-center gap-1.5"
+          >
+            <Folder className="w-3.5 h-3.5" />
+            <span>Files</span>
+          </Link>
           <Link
             href="/chat"
             className="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 transition-colors flex items-center gap-1.5"

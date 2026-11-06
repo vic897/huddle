@@ -282,11 +282,12 @@ public class FileService {
 
         ProjectFile folder = new ProjectFile();
         folder.setCollaboration(collaboration);
-        folder.setParentFolder(parentFolderId != null ? 
+        folder.setParentFolder(parentFolderId != null ?
                 projectFileRepository.findById(parentFolderId).orElse(null) : null);
         folder.setName(folderName.trim());
         folder.setIsFolder(true);
         folder.setIsInTrash(false);
+        folder.setStoragePath(""); // Folders don't have physical storage
         folder.setUploadedBy(currentUser);
 
         ProjectFile savedFolder = projectFileRepository.save(folder);

@@ -18,8 +18,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.transaction.annotation.Transactional;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -65,6 +68,9 @@ public class FileSafetyTest {
     @Autowired
     private FileStorageConfig fileStorageConfig;
 
+    @MockBean
+    private FileScanner fileScanner;
+
     private User testUser;
     private User adminUser;
     private User nonMemberUser;
@@ -74,6 +80,14 @@ public class FileSafetyTest {
 
     @BeforeEach
     public void setUp() throws Exception {
+        // Mock FileScanner to return PENDING_ASSESSMENT for safety tests
+        when(fileScanner.scanFile(any(), any())).thenReturn(SafetyState.PENDING_ASSESSMENT);
+        when(fileScanner.isProhibitedFileType(any())).thenAnswer(invocation -> {
+            String fileName = invocation.getArgument(0);
+            String lowerName = fileName.toLowerCase();
+            return lowerName.endsWith(".exe") || lowerName.endsWith(".bat") || lowerName.endsWith(".cmd");
+        });
+
         // Create test users
         testUser = new User();
         testUser.setEmail("test@example.com");

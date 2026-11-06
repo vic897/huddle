@@ -54,7 +54,8 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             return cleaned;
         }
 
-        return cleaned.isEmpty() ? List.of("http://localhost:3000") : cleaned;
+        // For development, allow both HTTP and WebSocket protocols
+        return cleaned.isEmpty() ? List.of("http://localhost:3000", "ws://localhost:3000") : cleaned;
     }
 
     @Override

@@ -9,20 +9,20 @@ import java.util.Set;
 
 /**
  * Stub implementation of FileScanner that uses fail-closed behavior.
- * 
+ *
  * This is a placeholder implementation that requires integration with a real
  * malware scanning service before production deployment.
- * 
+ *
  * Current behavior:
  * - Always returns PENDING_ASSESSMENT (fail-closed)
  * - Blocks known dangerous file types via extension check
  * - Does NOT simulate successful scans
  * - Files remain blocked until manually reviewed by an administrator
- * 
+ *
  * DEPENDENCY: This requires integration with a real scanner (e.g., ClamAV, VirusTotal API,
  * or similar) before production use. The stub ensures safe pending behavior but does not
  * provide actual malware detection.
- * 
+ *
  * This component is only active when scanner.clamav.enabled is not set to true.
  * When ClamAV is enabled, ClamAVFileScanner will be used instead.
  */

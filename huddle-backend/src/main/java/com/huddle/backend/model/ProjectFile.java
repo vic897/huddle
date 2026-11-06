@@ -40,7 +40,6 @@ public class ProjectFile {
 
     private Long sizeBytes;
 
-    @Column(nullable = false)
     private String storagePath;
 
     @Column(nullable = false)
