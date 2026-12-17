@@ -144,7 +144,9 @@ function MatchedContent() {
     ? projectMatches.filter((p) => (p.score !== undefined ? p.score >= 0.8 : true)).length
     : peopleMatches.filter((p) => p.score >= 0.8).length;
 
-  const userSkills = currentUser?.skills || [];
+  const userSkillNames = (currentUser?.skills || [])
+    .map((s: any) => (typeof s === "string" ? s : s?.name || ""))
+    .filter(Boolean);
   const userAvailability = currentUser?.availability || [];
 
   const getVisualMeshClass = (idx: number) => {
@@ -228,8 +230,8 @@ function MatchedContent() {
               <div>
                 <h3 className="text-sm font-bold text-white">Why you&apos;re seeing these projects</h3>
                 <p className="text-xs font-medium text-gray-400 mt-0.5">
-                  {userSkills.length > 0
-                    ? `We analyzed active projects looking for ${userSkills.slice(0, 3).join(", ")} and aligned availability.`
+                  {userSkillNames.length > 0
+                    ? `We analyzed active projects looking for ${userSkillNames.slice(0, 3).join(", ")} and aligned availability.`
                     : "Discover active projects looking for skilled collaborators."}
                 </p>
               </div>

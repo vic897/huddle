@@ -1,0 +1,74 @@
+[
+  {
+    "installed_rank": 1,
+    "version": "1",
+    "description": "Baseline",
+    "type": "SQL",
+    "script": "V1__baseline.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:29:14.308701",
+    "execution_time": 176,
+    "success": true
+  },
+  {
+    "installed_rank": 2,
+    "version": "2",
+    "description": "Commitment Membership Messaging",
+    "type": "SQL",
+    "script": "V2__commitment_membership_messaging.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:29:14.794172",
+    "execution_time": 102,
+    "success": true
+  },
+  {
+    "installed_rank": 3,
+    "version": "3",
+    "description": "Add File Integration",
+    "type": "SQL",
+    "script": "V3__add_file_integration.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:29:15.208713",
+    "execution_time": 91,
+    "success": true
+  },
+  {
+    "installed_rank": 4,
+    "version": "4",
+    "description": "Add File Safety",
+    "type": "SQL",
+    "script": "V4__add_file_safety.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:33:05.207684",
+    "execution_time": 100,
+    "success": true
+  },
+  {
+    "installed_rank": 5,
+    "version": "5",
+    "description": "Add File References To Chat",
+    "type": "SQL",
+    "script": "V5__add_file_references_to_chat.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:33:05.207684",
+    "execution_time": 100,
+    "success": true
+  },
+  {
+    "installed_rank": 6,
+    "version": "6",
+    "description": "Add Archive Tracking",
+    "type": "SQL",
+    "script": "V6__add_archive_tracking.sql",
+    "checksum": null,
+    "installed_by": "huddle_owner",
+    "installed_on": "2026-11-22T03:33:05.207684",
+    "execution_time": 100,
+    "success": true
+  }
+]

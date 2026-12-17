@@ -1,0 +1,5 @@
+2026/11/16-21:20:38.078 4ea0 Creating DB C:\Users\Vinay\Desktop\Huddle-Dev\Project report\edge_auth_profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/16-21:20:38.388 4ea0 Reusing MANIFEST C:\Users\Vinay\Desktop\Huddle-Dev\Project report\edge_auth_profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/16-21:20:43.737 25e0 Level-0 table #5: started
+2026/11/16-21:20:43.744 25e0 Level-0 table #5: 683284 bytes OK
+2026/11/16-21:20:43.748 25e0 Delete type=0 #3

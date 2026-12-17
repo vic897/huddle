@@ -209,17 +209,24 @@ export default function MyProjectsPage() {
       }));
       setCreatedProjects(ownedList);
 
-      // Accepted collaboration projects
-      const acceptedList: ProjectItem[] = (Array.isArray(accepted) ? accepted : []).map((p: any) => ({
-        ...p,
-        desiredSkills: Array.isArray(p.desiredSkills)
-          ? p.desiredSkills
-          : Array.from(p.desiredSkills || []),
-        desiredAvailability: Array.isArray(p.desiredAvailability)
-          ? p.desiredAvailability
-          : Array.from(p.desiredAvailability || []),
-        role: "Collaborator",
-      }));
+      // Accepted collaboration projects (deduplicated by project ID)
+      const seenProjectIds = new Set<string>();
+      const acceptedList: ProjectItem[] = [];
+      for (const p of Array.isArray(accepted) ? accepted : []) {
+        if (p?.id && !seenProjectIds.has(p.id)) {
+          seenProjectIds.add(p.id);
+          acceptedList.push({
+            ...p,
+            desiredSkills: Array.isArray(p.desiredSkills)
+              ? p.desiredSkills
+              : Array.from(p.desiredSkills || []),
+            desiredAvailability: Array.isArray(p.desiredAvailability)
+              ? p.desiredAvailability
+              : Array.from(p.desiredAvailability || []),
+            role: "Collaborator",
+          });
+        }
+      }
 
       // Also incorporate active collaborations where user is a participant if not already present
       if (Array.isArray(collabs)) {

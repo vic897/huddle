@@ -1,4 +1,4 @@
-import { getToken, logout } from "./auth";
+﻿import { getToken, logout } from "./auth";
 import { config } from "./config";
 
 const API_BASE = config.apiUrl;
@@ -401,6 +401,107 @@ export const adminService = {
     apiFetch(`/admin/reports/${id}/resolve`, { method: "PUT" }),
   dismissReport: (id: string): Promise<AdminReport> =>
     apiFetch(`/admin/reports/${id}/dismiss`, { method: "PUT" }),
+};
+// ── Admin: Institution Approvals ──────────────────────────────────────────────
+
+export interface PendingInstitutionUser {
+  userId: string;
+  email: string;
+  displayName: string | null;
+  college: string | null;
+  institutionDomain: string | null;
+  institutionStatus: "PENDING" | "VERIFIED" | "REJECTED";
+  createdAt: string;
+}
+
+export const adminInstitutionService = {
+  getPendingUsers: (): Promise<PendingInstitutionUser[]> =>
+    apiFetch("/admin/institutions/pending"),
+  verifyUser: (userId: string): Promise<{ message: string; userId: string }> =>
+    apiFetch(`/admin/institutions/${userId}/verify`, { method: "PUT" }),
+  rejectUser: (userId: string): Promise<{ message: string; userId: string }> =>
+    apiFetch(`/admin/institutions/${userId}/reject`, { method: "PUT" }),
+};
+
+// ── Admin: File Safety Review ─────────────────────────────────────────────────
+
+export type SafetyState =
+  | "PENDING_ASSESSMENT"
+  | "CLEARED"
+  | "BLOCKED_PENDING_REVIEW"
+  | "CONFIRMED_MALICIOUS"
+  | "PERMANENTLY_REMOVED";
+
+export interface AdminPendingFile {
+  id: string;
+  name: string;
+  fileType: string | null;
+  sizeBytes: number | null;
+  isFolder: boolean;
+  safetyState: SafetyState;
+  safetyAssessedAt: string | null;
+  safetyScanResult: string | null;
+  safetyReviewedAt: string | null;
+  safetyReviewNotes: string | null;
+  createdAt: string;
+  updatedAt: string;
+  collaboration: { id: string } | null;
+  uploadedBy: { id: string; displayName: string | null; email: string } | null;
+}
+
+export interface AdminPendingVersion {
+  id: string;
+  versionNumber: number;
+  sizeBytes: number;
+  safetyState: SafetyState;
+  safetyAssessedAt: string | null;
+  safetyScanResult: string | null;
+  safetyReviewedAt: string | null;
+  safetyReviewNotes: string | null;
+  createdAt: string;
+  projectFile: {
+    id: string;
+    name: string;
+    collaboration: { id: string } | null;
+  } | null;
+  uploadedBy: { id: string; displayName: string | null; email: string } | null;
+}
+
+export const adminFileSafetyService = {
+  getPendingFiles: (): Promise<AdminPendingFile[]> =>
+    apiFetch("/admin/file-safety/pending-files"),
+  getPendingVersions: (): Promise<AdminPendingVersion[]> =>
+    apiFetch("/admin/file-safety/pending-versions"),
+  clearFile: (fileId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/files/${fileId}/clear`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
+  removeFile: (fileId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/files/${fileId}/remove`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
+  blockFile: (fileId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/files/${fileId}/block`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
+  clearVersion: (versionId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/versions/${versionId}/clear`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
+  removeVersion: (versionId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/versions/${versionId}/remove`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
+  blockVersion: (versionId: string, notes: string): Promise<void> =>
+    apiFetch(`/admin/file-safety/versions/${versionId}/block`, {
+      method: "POST",
+      body: JSON.stringify({ notes }),
+    }),
 };
 
 // File Integration API

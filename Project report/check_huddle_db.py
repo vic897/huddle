@@ -1,0 +1,18 @@
+import psycopg2
+
+conn = psycopg2.connect(host="127.0.0.1", port=5432, dbname="huddle", user="postgres", password="123456789")
+cur = conn.cursor()
+cur.execute("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")
+tables = cur.fetchall()
+print("Tables in huddle:", len(tables), [t[0] for t in tables])
+cur.execute("SELECT count(*) FROM users;")
+print("Users:", cur.fetchone()[0])
+cur.execute("SELECT count(*) FROM project_posts;")
+print("Project posts:", cur.fetchone()[0])
+cur.execute("SELECT count(*) FROM collab_requests;")
+print("Collab requests:", cur.fetchone()[0])
+cur.execute("SELECT count(*) FROM collaborations;")
+print("Collaborations:", cur.fetchone()[0])
+cur.execute("SELECT count(*) FROM chat_messages;")
+print("Chat messages:", cur.fetchone()[0])
+conn.close()
